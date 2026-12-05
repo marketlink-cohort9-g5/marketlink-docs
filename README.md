@@ -31,6 +31,10 @@ The purpose of MarketLink is to:
 
 ### Frontend 
 
+|HTML.
+|Tailwind CSS.
+|JavaScript.
+
 ### Backend
 
 |Node.js.
