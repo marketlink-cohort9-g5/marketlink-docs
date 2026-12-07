@@ -110,3 +110,70 @@ The authentication module is still under development. Exact endpoint routes, req
 
 This section will be updated when the backend authentication module is completed and tested.
 
+## Request and Response Examples
+
+This section provides examples of API requests and their corresponding responses.
+
+### Welcome Endpoint
+
+**HTTP Method:** GET
+
+**Endpoint:** `/`
+
+**Request:**
+
+```http
+GET / HTTP/1.1
+Host: localhost:5000
+```
+
+**Response:**
+
+```json
+{
+  "success": true,
+  "message": "Welcome to MarketLink API"
+}
+```
+
+### Health Check Endpoint
+
+**HTTP Method:** GET
+
+**Endpoint:** `/api/v1/health`
+
+**Request:**
+
+```http
+GET /api/v1/health HTTP/1.1
+Host: localhost:5000
+```
+
+**Response:**
+
+```json
+{
+  "success": true,
+  "message": "MarketLink backend is running"
+}
+```
+
+Both endpoints do not require authentication or a request body.
+
+## HTTP Status Codes
+
+HTTP status codes indicate the result of a request sent to the MarketLink Backend API.
+
+The following HTTP status code has been confirmed for the initial API endpoints:
+
+| Status Code | Meaning | Description |
+|---|---|---|
+| 200 OK | Success | Indicates that the request was successfully processed. |
+
+### Status Code Usage
+
+- **200 OK:** Returned when the welcome endpoint or health check endpoint responds successfully.
+
+Additional status codes will be documented as more API endpoints are implemented and tested.
+
+## Error Handling 
