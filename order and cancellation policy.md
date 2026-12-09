@@ -214,4 +214,3 @@ MarketLink administrators are responsible for:
 - Handling issues involving bank transfer receipt verification.
 - Providing refund or credit resolutions where necessary.
 
-  
