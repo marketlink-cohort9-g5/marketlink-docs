@@ -112,6 +112,141 @@ The following endpoints handle user registration, verification, login, and accou
 
 `POST http://localhost:5000/api/v1/auth/login`
 
+### Catalogue, Inventory & Search Endpoints
+
+The following endpoints handle the master product catalogue, wholesaler inventory management, and retailer price comparison search.
+
+| HTTP Method | Endpoint | Description | Authentication Required |
+|---|---|---|---|
+| POST | `/api/categories` | Admin creates a new product category. | No (Admin token to be added) |
+| GET | `/api/categories` | Fetches all available product categories. | No |
+| POST | `/api/products` | Admin creates a new master product. | No (Admin token to be added) |
+| GET | `/api/products` | Fetches all master products. | No |
+| POST | `/api/inventory` | Wholesaler adds a product's price, stock, and MOQ. | No (Wholesaler token to be added) |
+| GET | `/api/inventory/product/:productId` | Fetches all wholesaler inventory for a specific product. | No |
+| GET | `/api/search?query=indomie` | Searches products and compares prices (sorted lowest to highest). | No |
+
+---
+
+#### 1. Create Category
+
+**Endpoint:** `POST /api/categories`
+
+**Request Body:**
+
+\`\`\`json
+{
+  "name": "Beverages",
+  "description": "Drinks and juices"
+}
+\`\`\`
+
+**Expected Response (201 Created):**
+
+\`\`\`json
+{
+  "success": true,
+  "data": {
+    "_id": "6b0c1526d39c86dc713ec64a",
+    "name": "Beverages",
+    "description": "Drinks and juices",
+    "createdAt": "2026-11-29T12:05:58.878Z"
+  }
+}
+\`\`\`
+
+#### 2. Create Master Product
+
+**Endpoint:** `POST /api/products`
+
+**Request Body:** (Requires the category ID generated above)
+
+\`\`\`json
+{
+  "name": "Indomie Chicken",
+  "brand": "Indomie",
+  "category": "6b0c1526d39c86dc713ec64a",
+  "packSize": "Carton of 40"
+}
+\`\`\`
+
+**Expected Response (201 Created):**
+
+\`\`\`json
+{
+  "success": true,
+  "data": {
+    "_id": "6b0c1ab837aaa7dde780889e",
+    "name": "Indomie Chicken",
+    "brand": "Indomie",
+    "category": "6b0c1526d39c86dc713ec64a",
+    "packSize": "Carton of 40"
+  }
+}
+\`\`\`
+
+#### 3. Add Wholesaler Inventory
+
+**Endpoint:** `POST /api/inventory`
+
+**Request Body:**
+
+\`\`\`json
+{
+  "wholesalerId": "USER_ID_HERE",
+  "productId": "6b0c1ab837aaa7dde780889e",
+  "price": 8900,
+  "stockQuantity": 20,
+  "minimumOrderQuantity": 2
+}
+\`\`\`
+
+**Expected Response (201 Created):**
+
+\`\`\`json
+{
+  "success": true,
+  "data": {
+    "_id": "6b0c1ec6ca37d5057a786772",
+    "wholesalerId": "USER_ID_HERE",
+    "productId": "6b0c1ab837aaa7dde780889e",
+    "price": 8900,
+    "stockQuantity": 20,
+    "minimumOrderQuantity": 2
+  }
+}
+\`\`\`
+
+#### 4. Search & Compare Prices
+
+**Endpoint:** `GET /api/search?query=indomie`
+
+**Description:** Searches by product name (case-insensitive) and returns results sorted from the lowest price to the highest.
+
+**Request Body:** None.
+
+**Expected Response (200 OK):**
+
+\`\`\`json
+{
+  "success": true,
+  "count": 1,
+  "data": [
+    {
+      "wholesalerId": "USER_ID_HERE",
+      "productId": {
+        "name": "Indomie Chicken",
+        "brand": "Indomie",
+        "packSize": "Carton of 40"
+      },
+      "price": 8900,
+      "stockQuantity": 20,
+     "minimumOrderQuantity": 2
+    }
+  ]
+}
+\`\`\`
+
 ## Authentication
 
 Authentication is the process of verifying the identity of users before granting them access to certain features of an application.
