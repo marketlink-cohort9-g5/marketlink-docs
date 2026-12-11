@@ -106,3 +106,8 @@ The purpose of MarketLink is to:
 - ESLint
 - Expo Go
 
+## Installation and Setup
+
+This section provides instructions for installing, configuring, and running the MarketLink application locally.
+
+### Backend Setup 
